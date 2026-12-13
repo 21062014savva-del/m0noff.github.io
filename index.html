@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#0A0E14" />
+<title>Басов Савва — веб-разработчик</title>
+<meta name="description" content="Басов Савва — веб-разработчик. Сайты-визитки, лендинги и доработка существующих сайтов на HTML, CSS и JavaScript." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<style>
+/* ═══════════════════════════════════════════════════════════
+   Басов Савва — веб-разработчик
+   Стиль: спокойный минимализм, крупная типографика
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+  --bg:        #0A0E14;
+  --bg-soft:   #0E141C;
+  --bg-lift:   #121A24;
+
+  --ink:       #F2F4F7;
+  --muted:     #8B99A8;
+  --faint:     #6E7C8B;
+
+  --line:      rgba(255, 255, 255, .08);
+  --line-2:    rgba(255, 255, 255, .16);
+
+  --steel:     #A9BCCD; /* мягкий холодный акцент */
+  --sand:      #C6B79E; /* тёплый акцент, используется точечно */
+
+  --f-display: 'Inter Tight', 'Inter', system-ui, sans-serif;
+  --f-body:    'Inter', system-ui, -apple-system, sans-serif;
+  --f-mono:    'JetBrains Mono', ui-monospace, monospace;
+
+  --wrap:      1140px;
+  --ease:      cubic-bezier(.22, 1, .36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 92px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.65;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Мягкая глубина фона — без ярких градиентов */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 70% 45% at 50% -8%, rgba(169, 188, 205, .07), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 100% 100%, rgba(198, 183, 158, .04), transparent 70%);
+  pointer-events: none;
+}
+
+a { color: inherit; text-decoration: none; }
+img, svg { display: block; max-width: 100%; }
+
+h1, h2, h3 {
+  font-family: var(--f-display);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -.03em;
+  margin: 0;
+}
+
+p { margin: 0; }
+::selection { background: rgba(169, 188, 205, .28); }
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: 32px;
+}
+
+.mono {
+  font-family: var(--f-mono);
+  font-size: .74rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+/* ─── Шапка ─────────────────────────────────────────────── */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid transparent;
+  transition: border-color .4s ease, background .4s ease;
+}
+.header.is-scrolled {
+  background: rgba(10, 14, 20, .78);
+  border-bottom-color: var(--line);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 78px;
+}
+
+.header__name {
+  font-family: var(--f-display);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -.01em;
+  margin-right: auto;
+  white-space: nowrap;
+}
+.header__name span { color: var(--faint); }
+
+.nav {
+  display: flex;
+  gap: 30px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.nav a {
+  position: relative;
+  padding: 4px 0;
+  transition: color .3s ease;
+}
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 100%; height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .45s var(--ease);
+}
+.nav a:hover { color: var(--ink); }
+.nav a:hover::after { transform: scaleX(1); }
+
+/* ─── HERO ──────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  padding: clamp(72px, 13vh, 136px) 0 clamp(64px, 10vh, 112px);
+  border-bottom: 1px solid var(--line);
+}
+
+.hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--faint);
+  margin-bottom: clamp(30px, 5vh, 48px);
+}
+.hero__eyebrow::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.hero__title {
+  font-size: clamp(3.4rem, 11.5vw, 8.6rem);
+  font-weight: 500;
+  line-height: .94;
+  letter-spacing: -.045em;
+  margin-bottom: clamp(28px, 4.5vh, 44px);
+}
+.hero__title span { display: block; }
+.hero__title .l2 { color: var(--steel); }
+
+.hero__row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.hero__sub {
+  font-family: var(--f-display);
+  font-size: clamp(1.05rem, 2.1vw, 1.35rem);
+  font-weight: 400;
+  letter-spacing: -.015em;
+  color: var(--ink);
+}
+.hero__sub em {
+  font-style: normal;
+  color: var(--faint);
+  padding: 0 .35em;
+}
+
+.hero__note {
+  max-width: 34ch;
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.hero__links {
+  display: flex;
+  gap: 26px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.hero__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--line-2);
+  transition: color .3s ease, border-color .3s ease, gap .35s var(--ease);
+}
+.hero__links a:hover {
+  color: var(--ink);
+  border-color: var(--steel);
+  gap: 11px;
+}
+.hero__links svg { opacity: .7; }
+
+/* ─── Секции ────────────────────────────────────────────── */
+.section { padding: clamp(64px, 10vh, 108px) 0; }
+.section + .section { border-top: 1px solid var(--line); }
+
+.section__head {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  margin-bottom: clamp(36px, 6vh, 60px);
+}
+.section__num {
+  color: var(--sand);
+  font-family: var(--f-mono);
+  font-size: .74rem;
+  letter-spacing: .1em;
+}
+.section__label {
+  color: var(--faint);
+  font-family: var(--f-mono);
+  font-size: .74rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.section__head::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+/* ─── Обо мне ───────────────────────────────────────────── */
+.about {
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+  gap: clamp(32px, 6vw, 88px);
+  align-items: start;
+}
+
+.about__title {
+  font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+  max-width: 14ch;
+}
+
+.about__text {
+  font-size: clamp(1rem, 1.5vw, 1.1rem);
+  line-height: 1.75;
+  color: var(--muted);
+  max-width: 56ch;
+}
+.about__text strong { color: var(--ink); font-weight: 400; }
+
+.about__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  margin-top: 32px;
+  padding: 0;
+  list-style: none;
+  font-family: var(--f-mono);
+  font-size: .74rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.about__list li { position: relative; padding-left: 16px; }
+.about__list li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 50%;
+  width: 5px; height: 5px;
+  margin-top: -2.5px;
+  border-radius: 50%;
+  background: var(--steel);
+  opacity: .65;
+}
+
+/* ─── Услуги ────────────────────────────────────────────── */
+.services {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: clamp(26px, 3.4vw, 40px);
+  background: var(--bg);
+  transition: background .45s ease, transform .5s var(--ease);
+  will-change: transform;
+}
+.card:hover {
+  background: var(--bg-soft);
+  transform: translateY(-4px);
+}
+
+.card__num {
+  font-family: var(--f-mono);
+  font-size: .72rem;
+  letter-spacing: .12em;
+  color: var(--faint);
+  transition: color .4s ease;
+}
+.card:hover .card__num { color: var(--sand); }
+
+.card__title {
+  font-size: clamp(1.15rem, 1.8vw, 1.35rem);
+  font-weight: 500;
+  letter-spacing: -.02em;
+  line-height: 1.25;
+  min-height: 2.5em;
+}
+
+.card__text {
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--muted);
+  flex: 1;
+}
+
+.card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-family: var(--f-mono);
+  font-size: .7rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--faint);
+  transition: border-color .45s ease;
+}
+.card:hover .card__tags { border-color: var(--line-2); }
+
+/* ─── Контакты ──────────────────────────────────────────── */
+.contacts__lead {
+  font-family: var(--f-display);
+  font-size: clamp(1.5rem, 3.2vw, 2.3rem);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -.03em;
+  max-width: 24ch;
+  margin-bottom: clamp(36px, 6vh, 56px);
+  color: var(--ink);
+}
+.contacts__lead span { color: var(--faint); }
+
+.contacts {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+
+.contact {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 4px;
+  border-bottom: 1px solid var(--line);
+  transition: padding .45s var(--ease), border-color .45s ease, background .45s ease;
+}
+.contact:hover {
+  padding-left: 18px;
+  border-bottom-color: var(--line-2);
+  background: linear-gradient(90deg, rgba(169, 188, 205, .045), transparent 60%);
+}
+
+.contact__label {
+  width: 120px;
+  flex: none;
+  font-family: var(--f-mono);
+  font-size: .72rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--faint);
+  transition: color .4s ease;
+}
+.contact:hover .contact__label { color: var(--steel); }
+
+.contact__value {
+  font-family: var(--f-display);
+  font-size: clamp(1.05rem, 2vw, 1.45rem);
+  font-weight: 400;
+  letter-spacing: -.02em;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.contact__arrow {
+  margin-left: auto;
+  color: var(--faint);
+  transition: color .4s ease, transform .45s var(--ease);
+}
+.contact:hover .contact__arrow {
+  color: var(--ink);
+  transform: translate(3px, -3px);
+}
+
+/* ─── Подвал ────────────────────────────────────────────── */
+.footer {
+  padding: 34px 0 40px;
+  border-top: 1px solid var(--line);
+}
+.footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--faint);
+}
+.footer__inner a { transition: color .3s ease; }
+.footer__inner a:hover { color: var(--ink); }
+
+/* ─── Появление при скролле ─────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .9s var(--ease), transform .9s var(--ease);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* Первый экран — анимация при загрузке */
+.hero .anim {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: rise .9s var(--ease) forwards;
+  animation-delay: calc(var(--i, 0) * 110ms + 80ms);
+}
+@keyframes rise {
+  to { opacity: 1; transform: none; }
+}
+
+/* ─── Тосты ─────────────────────────────────────────────── */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 60;
+  transform: translate(-50%, 14px);
+  padding: 11px 20px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: var(--bg-lift);
+  color: var(--ink);
+  font-size: 13.5px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s ease, transform .45s var(--ease);
+}
+.toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+/* ─── Адаптив ───────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .about { grid-template-columns: 1fr; }
+  .about__title { max-width: none; }
+  .services { grid-template-columns: 1fr; gap: 1px; }
+  .card__title { min-height: 0; }
+}
+
+@media (max-width: 720px) {
+  .nav { display: none; }
+  .hero__row { flex-direction: column; align-items: flex-start; gap: 26px; }
+  .contact__label { width: 88px; }
+}
+
+@media (max-width: 520px) {
+  .wrap { padding-inline: 22px; }
+  .header__inner { height: 66px; }
+  .contact { gap: 14px; }
+  .contact__value { font-size: 1rem; }
+  .hero__links { flex-wrap: wrap; gap: 16px; }
+}
+
+/* ─── Доступность ───────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--steel);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: .001ms !important;
+  }
+  .reveal, .hero .anim { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="wrap header__inner">
+    <a class="header__name" href="#top">Басов <span>Савва</span></a>
+    <nav class="nav" aria-label="Навигация">
+      <a href="#about">Обо мне</a>
+      <a href="#services">Услуги</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ─────────── HERO ─────────── -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="hero__eyebrow mono anim" style="--i:0">Портфолио · 2026</p>
+
+      <h1 class="hero__title anim" style="--i:1">
+        <span>Басов</span>
+        <span class="l2">Савва</span>
+      </h1>
+
+      <div class="hero__row">
+        <div class="anim" style="--i:2">
+          <p class="hero__sub">Веб-разработчик<em>/</em>HTML · CSS · JavaScript</p>
+          <p class="hero__note">
+            Делаю аккуратные сайты, которые быстро загружаются,
+            хорошо смотрятся на любом экране и не мешают читать.
+          </p>
+        </div>
+
+        <div class="hero__links anim" style="--i:3">
+          <a href="https://t.me/Fa1GT" target="_blank" rel="noopener">
+            Telegram
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M3 9 9 3M9 3H4.5M9 3v4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="https://github.com/21062014savva-del" target="_blank" rel="noopener">
+            GitHub
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M3 9 9 3M9 3H4.5M9 3v4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── ОБО МНЕ ─────────── -->
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <span class="section__num">01</span>
+        <span class="section__label">Обо мне</span>
+      </div>
+
+      <div class="about">
+        <h2 class="about__title reveal">Спокойный дизайн, чистая вёрстка</h2>
+
+        <div>
+          <p class="about__text reveal" style="--i:1">
+            Меня зовут Савва. Делаю <strong>сайты-визитки и лендинги</strong>
+            на HTML, CSS и JavaScript. Пишу понятный код без лишних библиотек,
+            собираю адаптивную вёрстку и слежу за тем, чтобы дизайн оставался
+            современным, но не отвлекал от сути.
+          </p>
+
+          <ul class="about__list reveal" style="--i:2">
+            <li>Адаптив</li>
+            <li>Чистый код</li>
+            <li>Быстрая загрузка</li>
+            <li>Современный дизайн</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── УСЛУГИ ─────────── -->
+  <section class="section" id="services">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <span class="section__num">02</span>
+        <span class="section__label">Услуги</span>
+      </div>
+
+      <div class="services">
+        <article class="card reveal" style="--i:0">
+          <span class="card__num">01</span>
+          <h3 class="card__title">Сайт-визитка</h3>
+          <p class="card__text">
+            Небольшой сайт на несколько экранов: кто вы, что делаете,
+            как связаться. Понятная структура и аккуратная подача.
+          </p>
+          <p class="card__tags"><span>1–5 экранов</span><span>Адаптив</span></p>
+        </article>
+
+        <article class="card reveal" style="--i:1">
+          <span class="card__num">02</span>
+          <h3 class="card__title">Лендинг</h3>
+          <p class="card__text">
+            Одностраничник под конкретную задачу: услугу, продукт или запуск.
+            Секции выстроены так, чтобы вести человека к заявке.
+          </p>
+          <p class="card__tags"><span>Структура</span><span>Формы</span></p>
+        </article>
+
+        <article class="card reveal" style="--i:2">
+          <span class="card__num">03</span>
+          <h3 class="card__title">Доработка существующего сайта</h3>
+          <p class="card__text">
+            Правки вёрстки, мобильная версия, новые блоки, ускорение загрузки
+            — без переписывания проекта с нуля.
+          </p>
+          <p class="card__tags"><span>Правки</span><span>Оптимизация</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── КОНТАКТЫ ─────────── -->
+  <section class="section" id="contacts">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <span class="section__num">03</span>
+        <span class="section__label">Контакты</span>
+      </div>
+
+      <p class="contacts__lead reveal">
+        Расскажите о задаче — <span>предложу решение и сроки.</span>
+      </p>
+
+      <div class="contacts">
+        <a class="contact reveal" href="https://github.com/21062014savva-del" target="_blank" rel="noopener">
+          <span class="contact__label">GitHub</span>
+          <span class="contact__value">21062014savva-del</span>
+          <span class="contact__arrow" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M3.5 10.5 10.5 3.5M10.5 3.5H5M10.5 3.5v5.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+
+        <a class="contact reveal" href="https://t.me/Fa1GT" target="_blank" rel="noopener" style="--i:1">
+          <span class="contact__label">Telegram</span>
+          <span class="contact__value">@Fa1GT</span>
+          <span class="contact__arrow" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M3.5 10.5 10.5 3.5M10.5 3.5H5M10.5 3.5v5.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+
+        <a class="contact reveal" href="mailto:ssavvabasov@mail.ru" id="mailRow" style="--i:2">
+          <span class="contact__label">Mail</span>
+          <span class="contact__value">ssavvabasov@mail.ru</span>
+          <span class="contact__arrow" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M3.5 10.5 10.5 3.5M10.5 3.5H5M10.5 3.5v5.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <span>© 2026 Басов Савва</span>
+    <a href="mailto:ssavvabasov@mail.ru">ssavvabasov@mail.ru</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ─── Появление при скролле ───────────────────────────── */
+  const items = document.querySelectorAll('.reveal');
+
+  if (!reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('is-visible');
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+
+    items.forEach((el) => io.observe(el));
+  } else {
+    items.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  /* ─── Шапка при скролле ───────────────────────────────── */
+  const header = document.querySelector('.header');
+  const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 10);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* ─── Мягкий скролл по якорям ─────────────────────────── */
+  document.querySelectorAll('a[href^="#"]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href');
+      const target = id && id !== '#' ? document.querySelector(id) : null;
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      history.replaceState(null, '', id);
+    });
+  });
+
+  /* ─── Тост «скопировано» ──────────────────────────────── */
+  const toast = document.getElementById('toast');
+  let toastTimer;
+  const say = (text) => {
+    toast.textContent = text;
+    toast.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('is-on'), 2000);
+  };
+
+  /* ─── Письмо: клик по адресу копирует его ─────────────── */
+  const mailRow = document.getElementById('mailRow');
+  if (mailRow) {
+    mailRow.addEventListener('click', (e) => {
+      const addr = 'ssavvabasov@mail.ru';
+      if (!navigator.clipboard) return;      // иначе открывается почта
+      e.preventDefault();
+      navigator.clipboard.writeText(addr)
+        .then(() => say('Адрес скопирован: ' + addr))
+        .catch(() => { window.location.href = 'mailto:' + addr; });
+    });
+  }
+})();
+</script>
+</body>
+</html>
